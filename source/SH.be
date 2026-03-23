@@ -840,6 +840,13 @@ class Embedded:AppShell {
       if (nowup > endResetByPow) {
         endResetByPow = nowup + 1800000; //30 mins
         pastSetupTime = true;
+        if (TS.notEmpty(ssid) && TS.notEmpty(sec)) {
+          //check to see if not getting on wifi despite check and retry
+          //restarting can resolve this
+          unless (Wifi.isConnected) {
+            needsFsRestart = true;
+          }
+        }
         if (inResetByPow) {
           inResetByPow = false;
           needsFsRestart = true;

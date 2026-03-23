@@ -41,7 +41,7 @@ class Embedded:TAServer {
       String status;
     }
     fields {
-      Bool didFail = false;
+      Bool didFail = true;  //force a discovery not too long after startup
     }
   }
 
@@ -153,7 +153,8 @@ class Embedded:TAServer {
       Int failCheckIv = 3600000; //millis per fail check and rescan 600000 10 mins 1200000 20 mins 3600000 1hr
       Int discoRpt = 9;
       //Int failCheckIv = 30000;
-      Int nextFailCheck = ash.nowup + failCheckIv;
+      //Int nextFailCheck = ash.nowup + failCheckIv;
+      Int nextFailCheck = ash.nowup + 45000; //after restart, could be after setup, do a discovery soon
       Int disCheckIv = 250; //ms pause between checks when scanning ffor devices
       Int nextDisCheck = ash.nowup + disCheckIv;
       Int nextDisIp = 1;
