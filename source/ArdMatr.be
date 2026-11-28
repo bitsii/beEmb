@@ -158,6 +158,10 @@ std::vector<std::shared_ptr<MatterEndPoint>> bevi_meps;
       String brdok = "brdok";
       String rm = "rm";
       Bool timeToDecom = false;
+      Bool stopDis = false;
+      String stopdis = "stopdis";
+      String startdis = "startdis";
+      Int stopDisi = 0;
       Int maxMeps = 6;
     }
     nextName = ash.nowup + 2000;
@@ -198,10 +202,22 @@ std::vector<std::shared_ptr<MatterEndPoint>> bevi_meps;
             brdCh = false;
             ash.needsFsRestart = true;
           }
+        } elseIf (cmdl.length > 2 && cmdl[2] == stopdis) {
+          stopDis = true;
+          "got stopdis".print();
+          config.put(stopDisi, stopDis.toString());
+        } elseIf (cmdl.length > 2 && cmdl[2] == startdis) {
+          stopDis = false;
+          "got startdis".print();
+          config.put(stopDisi, stopDis.toString());
         } elseIf (cmdl.length > 3) {
           Int nowup = ash.nowup;
           String act = cmdl[2];
           if ((act == add || act == addis) && cmdl.length > 6) {
+            if (act == addis && stopDis) {
+              "brd addis but I stopDis".print();
+              return(brdok);
+            }
             for (Mmep mmep in meps) {
               if (mmep.ondid == cmdl[4] && mmep.ipos == cmdl[5]) {
                 "brd add sent a dupe".print();
@@ -295,11 +311,16 @@ std::vector<std::shared_ptr<MatterEndPoint>> bevi_meps;
     "clearing meps".print();
     clearMeps();
     "meps cleared".print();
-    //timeToDecom = true; can't causes restart
+    //timeToDecom = true; can't causes restart BUT THIS IS NEEDED, it's not working without.  in one sec dofsrestart will save, 9 secs to reboot.  can decom in 6 secs.
   }
 
   start() {
 
+    stopDisi = config.getPos("matr.stopdis");
+    String sds = config.get(stopDisi);
+    if (TS.notEmpty(sds)) {
+      stopDis = Bool.new(sds);
+    }
     mepi = config.getPos("matr.meps");
     "loading meps".print();
     loadMeps();
