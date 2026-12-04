@@ -639,6 +639,7 @@ std::vector<std::shared_ptr<MatterEndPoint>> bevi_meps;
 
             String xd = "" += er += "," += eg += "," += eb += "," += ebv += ",0";
             scmds = "sp2 " + doSec(mmep.spass) + " dostatexd X " + mmep.ipos + " setrgbcw " + rgblct + " " + xd + " " + " e";
+            if (undef(mmep.ctLvl) && ebv > 0) { mmep.ctLvl = ebv; } //to avoid jarring brightness when going from color to temp
           } elseIf (ctCh) {
             ("ecl will dostate ctCh").print();
 
